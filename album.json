@@ -47,7 +47,14 @@
     "0005",
     "0004",
     "0006",
-    "0002"
+    "0002",
+    "0082",
+    "0083",
+    "0084",
+    "0085",
+    "0086",
+    "0087",
+    "0088"
   ],
   "photos": [
     {
@@ -337,6 +344,48 @@
       "year": "1944",
       "date": "1944",
       "wo": "Odette avait 17 ans . Lieu inconnu"
+    },
+    {
+      "id": "0082",
+      "year": "",
+      "date": "",
+      "wo": ""
+    },
+    {
+      "id": "0083",
+      "year": "",
+      "date": "",
+      "wo": ""
+    },
+    {
+      "id": "0084",
+      "year": "",
+      "date": "",
+      "wo": ""
+    },
+    {
+      "id": "0085",
+      "year": "",
+      "date": "",
+      "wo": ""
+    },
+    {
+      "id": "0086",
+      "year": "",
+      "date": "",
+      "wo": ""
+    },
+    {
+      "id": "0087",
+      "year": "",
+      "date": "",
+      "wo": ""
+    },
+    {
+      "id": "0088",
+      "year": "",
+      "date": "",
+      "wo": ""
     }
   ],
   "captions": {
@@ -387,7 +436,14 @@
     "0005": "lieu inconnu",
     "0004": "lieu inconnu",
     "0006": "lieu inconnu",
-    "0002": "Odette avait 17 ans . Lieu inconnu"
+    "0002": "Odette avait 17 ans . Lieu inconnu",
+    "0082": "Deux Reines",
+    "0083": "Odette Paris Couture Debut",
+    "0084": "Tournage James Bond",
+    "0085": "Odette et Tinguely",
+    "0086": "Odette Piccard",
+    "0087": "Odette et Odette",
+    "0088": "Odette Lions"
   },
   "dates": {
     "0044": "",
@@ -437,6 +493,13 @@
     "0005": "1946",
     "0004": "1944",
     "0006": "1944",
-    "0002": "1944"
+    "0002": "1944",
+    "0082": "",
+    "0083": "",
+    "0084": "",
+    "0085": "",
+    "0086": "",
+    "0087": "",
+    "0088": ""
   }
 }

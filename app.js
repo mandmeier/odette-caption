@@ -208,7 +208,8 @@ function applyState(state) {
   if (!state) return;
   if (Array.isArray(state.order) && state.order.length) {
     const next = state.order.map((id) => String(id).padStart(4, "0")).filter((id) => byId[id]);
-    if (next.length === order.length) order = next;
+    const missing = order.filter((id) => !next.includes(id));
+    if (next.length) order = [...next, ...missing];
   }
   if (state.dates && typeof state.dates === "object") {
     for (const [id, value] of Object.entries(state.dates)) {
