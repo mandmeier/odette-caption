@@ -1,0 +1,215 @@
+:root {
+  --ink: #1c1916;
+  --muted: #6b645c;
+  --paper: #f3efe8;
+  --panel: #fffdf9;
+  --line: #d9d0c4;
+  --accent: #2f5d50;
+  --accent-ink: #f7faf8;
+  --gold: #c9a36a;
+  --radius: 12px;
+  --font: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --ui: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #ebe4d8 0%, transparent 55%),
+    radial-gradient(900px 500px at 100% 0%, #e2ebe6 0%, transparent 50%),
+    var(--paper);
+  color: var(--ink);
+  font-family: var(--ui);
+}
+
+body { padding: 0.9rem 1rem 1.2rem; }
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-end;
+  margin-bottom: 0.85rem;
+}
+
+.brand {
+  font-family: var(--font);
+  font-size: 2.1rem;
+  line-height: 1;
+}
+
+.tagline, .top-stats, .save-status, .hint, .photo-id {
+  margin: 0.28rem 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.top-stats { text-align: right; }
+.top-stats p { margin: 0; }
+.save-status { min-height: 1.2em; }
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.85fr);
+  gap: 0.9rem;
+  align-items: start;
+}
+
+.photo-pane, .write-pane, .strip-wrap {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.photo-pane, .write-pane { padding: 0.85rem; }
+
+.nav {
+  display: grid;
+  grid-template-columns: 2.7rem 1fr 2.7rem;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.65rem;
+}
+
+.caret, .ghost, .primary {
+  font: inherit;
+  cursor: pointer;
+}
+
+.caret {
+  width: 2.7rem;
+  height: 2.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 1.55rem;
+}
+
+.counter { margin: 0; text-align: center; color: var(--muted); }
+
+.frame {
+  background: #171411;
+  border-radius: 10px;
+  min-height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.frame img {
+  display: block;
+  max-width: 100%;
+  max-height: min(68vh, 760px);
+  object-fit: contain;
+}
+
+.photo-id { text-align: center; }
+
+.year-kicker {
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.year-value {
+  margin: 0.15rem 0 1.05rem;
+  font-family: var(--font);
+  font-size: 1.85rem;
+  line-height: 1.15;
+  font-weight: 600;
+}
+
+.caption-label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.7rem 0.75rem;
+  resize: vertical;
+  min-height: 8rem;
+  background: #fff;
+  font: inherit;
+  line-height: 1.4;
+}
+
+.write-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.55rem;
+}
+
+.ghost, .primary {
+  border-radius: 999px;
+  padding: 0.48rem 0.85rem;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+}
+
+.ghost { border-color: var(--line); }
+
+.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.strip-wrap {
+  margin-top: 0.85rem;
+  padding: 0.65rem 0.7rem 0.75rem;
+}
+
+.strip {
+  display: flex;
+  gap: 0.45rem;
+  overflow-x: auto;
+  padding-bottom: 0.15rem;
+}
+
+.thumb {
+  flex: 0 0 92px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  padding: 0.28rem;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+}
+
+.thumb.is-on { outline: 3px solid var(--gold); outline-offset: 1px; }
+.thumb.is-done { border-color: var(--accent); }
+
+.thumb img {
+  display: block;
+  width: 100%;
+  height: 68px;
+  object-fit: cover;
+  border-radius: 5px;
+  background: #ddd4c8;
+}
+
+.thumb .n {
+  margin-top: 0.22rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+@media (max-width: 980px) {
+  .layout { grid-template-columns: 1fr; }
+  .top { flex-direction: column; align-items: flex-start; }
+  .top-stats { text-align: left; }
+  .frame img { max-height: 52vh; }
+}

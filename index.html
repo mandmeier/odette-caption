@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Odette – Légendes de l’album</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div>
+      <div class="brand">Odette</div>
+      <p class="tagline">Écris la légende finale de chaque photo, dans l’ordre de l’album.</p>
+    </div>
+    <div class="top-stats">
+      <p id="stats">Chargement…</p>
+      <p class="save-status" id="save-status" aria-live="polite"></p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="photo-pane">
+      <div class="nav">
+        <button type="button" class="caret" id="prev" aria-label="Photo précédente">‹</button>
+        <p class="counter" id="counter">1 / 48</p>
+        <button type="button" class="caret" id="next" aria-label="Photo suivante">›</button>
+      </div>
+      <div class="frame">
+        <img id="photo" alt="Photo de l’album" />
+      </div>
+      <p class="photo-id" id="photo-id"></p>
+    </section>
+
+    <aside class="write-pane">
+      <p class="year-kicker">Année</p>
+      <p class="year-value" id="year">—</p>
+
+      <label class="caption-label" for="caption">Légende finale</label>
+      <textarea id="caption" rows="5" placeholder="Une ou deux phrases pour l’album…"></textarea>
+      <div class="write-actions">
+        <button type="button" class="primary" id="save-next">Enregistrer et suivante</button>
+      </div>
+      <p class="hint">La légende commence par le lieu déjà noté. Tu peux la modifier. Flèches gauche / droite pour changer de photo.</p>
+    </aside>
+  </main>
+
+  <section class="strip-wrap">
+    <div class="strip" id="strip"></div>
+  </section>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
