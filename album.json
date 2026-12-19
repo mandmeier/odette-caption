@@ -1,9 +1,10 @@
 {
   "order": [
+    "0087",
     "0044",
     "0059",
     "0071",
-    "0062",
+    "0082",
     "0026",
     "0025",
     "0023",
@@ -20,6 +21,7 @@
     "0017",
     "0018",
     "0019",
+    "0084",
     "0013",
     "0014",
     "0015",
@@ -46,17 +48,20 @@
     "0007",
     "0005",
     "0004",
+    "0083",
     "0006",
     "0002",
-    "0082",
-    "0083",
-    "0084",
     "0085",
     "0086",
-    "0087",
     "0088"
   ],
   "photos": [
+    {
+      "id": "0087",
+      "year": "",
+      "date": "2026",
+      "wo": ""
+    },
     {
       "id": "0044",
       "year": "",
@@ -76,7 +81,7 @@
       "wo": "Christenfest je crois en 2025 ...? organisée par Christophe et Urs"
     },
     {
-      "id": "0062",
+      "id": "0082",
       "year": "",
       "date": "",
       "wo": ""
@@ -176,6 +181,12 @@
       "year": "1969",
       "date": "1969",
       "wo": "Lors de vacances en Italie et prend le bateau pour aller visiter l'amphithéâtre de Pula ( ex-Yougoslavie )"
+    },
+    {
+      "id": "0084",
+      "year": "",
+      "date": "1969",
+      "wo": ""
     },
     {
       "id": "0013",
@@ -334,6 +345,12 @@
       "wo": "lieu inconnu"
     },
     {
+      "id": "0083",
+      "year": "",
+      "date": "1944",
+      "wo": ""
+    },
+    {
       "id": "0006",
       "year": "1944",
       "date": "1944",
@@ -344,24 +361,6 @@
       "year": "1944",
       "date": "1944",
       "wo": "Odette avait 17 ans . Lieu inconnu"
-    },
-    {
-      "id": "0082",
-      "year": "",
-      "date": "",
-      "wo": ""
-    },
-    {
-      "id": "0083",
-      "year": "",
-      "date": "",
-      "wo": ""
-    },
-    {
-      "id": "0084",
-      "year": "",
-      "date": "",
-      "wo": ""
     },
     {
       "id": "0085",
@@ -376,12 +375,6 @@
       "wo": ""
     },
     {
-      "id": "0087",
-      "year": "",
-      "date": "",
-      "wo": ""
-    },
-    {
       "id": "0088",
       "year": "",
       "date": "",
@@ -389,10 +382,11 @@
     }
   ],
   "captions": {
+    "0087": "(Titre)\nLes 100 premières années d’Odette\nUn siècle de souvenirs… et quelques aventures inédites.\n",
     "0044": "",
     "0059": "",
     "0071": "Christenfest je crois en 2025 ...? organisée par Christophe et Urs",
-    "0062": "",
+    "0082": "Deux Reines",
     "0026": "Vue sur le lac de Morat depuis le Mont-Vully",
     "0025": "Mars 1996 au Vully",
     "0023": "Visite chez Marius le seul frère de Odette, en France à la Picardière, dans la région de la Bresse où il a acheté une propriété pour pouvoir avoir ses chevaux chez lui. Cette photo avec leur chien respectif adoré, Léard et Margotte.",
@@ -409,6 +403,7 @@
     "0017": "Vacances à Rimini",
     "0018": "Vacances- visite de Florence",
     "0019": "Lors de vacances en Italie et prend le bateau pour aller visiter l'amphithéâtre de Pula ( ex-Yougoslavie )",
+    "0084": "Schilthorn, 1969 – James Bond rencontre enfin une femme à la hauteur de ses missions.",
     "0013": "Devant le glacier du Rhône en Valais vacances août 1967",
     "0014": "balcon de notre appartement à Avenches avec notre caniche Poupette",
     "0015": "Vacances à Ascona",
@@ -435,21 +430,19 @@
     "0007": "Petite Scheidegg avec la Jungfrau",
     "0005": "lieu inconnu",
     "0004": "lieu inconnu",
+    "0083": "Paris, 1944 – La haute couture découvre l’élégance suisse.",
     "0006": "lieu inconnu",
     "0002": "Odette avait 17 ans . Lieu inconnu",
-    "0082": "Deux Reines",
-    "0083": "Odette Paris Couture Debut",
-    "0084": "Tournage James Bond",
     "0085": "Odette et Tinguely",
     "0086": "Odette Piccard",
-    "0087": "Odette et Odette",
     "0088": "Odette Lions"
   },
   "dates": {
+    "0087": "2026",
     "0044": "",
     "0059": "",
     "0071": "2025",
-    "0062": "",
+    "0082": "",
     "0026": "1997",
     "0025": "1996",
     "0023": "1995",
@@ -466,6 +459,7 @@
     "0017": "1969",
     "0018": "1969",
     "0019": "1969",
+    "0084": "1969",
     "0013": "1967",
     "0014": "1967",
     "0015": "1967",
@@ -492,14 +486,11 @@
     "0007": "1948",
     "0005": "1946",
     "0004": "1944",
+    "0083": "1944",
     "0006": "1944",
     "0002": "1944",
-    "0082": "",
-    "0083": "",
-    "0084": "",
     "0085": "",
     "0086": "",
-    "0087": "",
     "0088": ""
   }
 }
