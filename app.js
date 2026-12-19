@@ -288,25 +288,46 @@ function goTo(nextIndex) {
   els.caption.focus();
 }
 
-function thumbIndexFromPoint(x, y) {
-  const el = document.elementFromPoint(x, y);
-  const thumb = el?.closest?.(".thumb");
-  if (!thumb || !els.strip.contains(thumb)) return null;
-  const i = Number(thumb.dataset.index);
-  return Number.isInteger(i) ? i : null;
+function insertIndexFromPoint(x) {
+  const thumbs = [...els.strip.querySelectorAll(".thumb")];
+  for (let i = 0; i < thumbs.length; i += 1) {
+    const box = thumbs[i].getBoundingClientRect();
+    if (x < box.left + box.width / 2) return i;
+  }
+  return thumbs.length;
 }
 
-function markDropTarget(targetIndex) {
-  els.strip.querySelectorAll(".thumb").forEach((thumb) => {
-    thumb.classList.toggle("is-drop", Number(thumb.dataset.index) === targetIndex);
-  });
+function markInsertGap(insertIndex) {
+  let mark = els.strip.querySelector(".drop-mark");
+  if (!mark) {
+    mark = document.createElement("div");
+    mark.className = "drop-mark";
+    els.strip.append(mark);
+  }
+  const thumbs = [...els.strip.querySelectorAll(".thumb")];
+  const stripBox = els.strip.getBoundingClientRect();
+  let clientX = stripBox.left;
+  if (!thumbs.length) {
+    clientX = stripBox.left + 8;
+  } else if (insertIndex <= 0) {
+    clientX = thumbs[0].getBoundingClientRect().left - 4;
+  } else if (insertIndex >= thumbs.length) {
+    clientX = thumbs[thumbs.length - 1].getBoundingClientRect().right + 4;
+  } else {
+    const prev = thumbs[insertIndex - 1].getBoundingClientRect();
+    const next = thumbs[insertIndex].getBoundingClientRect();
+    clientX = (prev.right + next.left) / 2;
+  }
+  mark.style.left = `${clientX - stripBox.left + els.strip.scrollLeft}px`;
 }
 
-function movePhoto(fromIndex, toIndex) {
-  if (fromIndex === toIndex || fromIndex < 0 || toIndex < 0) return false;
+function movePhoto(fromIndex, insertIndex) {
+  if (fromIndex < 0 || insertIndex < 0) return false;
+  if (insertIndex === fromIndex || insertIndex === fromIndex + 1) return false;
   const currentId = order[index];
   const [moved] = order.splice(fromIndex, 1);
-  order.splice(toIndex, 0, moved);
+  const dest = insertIndex > fromIndex ? insertIndex - 1 : insertIndex;
+  order.splice(dest, 0, moved);
   index = Math.max(0, order.indexOf(currentId));
   return true;
 }
@@ -320,8 +341,9 @@ function autoScrollStrip(clientX) {
 function clearDrag() {
   if (drag?.holdTimer) clearTimeout(drag.holdTimer);
   els.strip.classList.remove("is-reordering");
+  els.strip.querySelector(".drop-mark")?.remove();
   els.strip.querySelectorAll(".thumb").forEach((thumb) => {
-    thumb.classList.remove("is-dragging", "is-drop");
+    thumb.classList.remove("is-dragging");
   });
   drag = null;
 }
@@ -346,7 +368,7 @@ function onThumbPointerDown(event, fromIndex) {
     pointerType: event.pointerType,
     active: false,
     holdTimer: 0,
-    targetIndex: fromIndex,
+    insertIndex: fromIndex,
   };
   if (event.pointerType === "touch") {
     drag.holdTimer = setTimeout(() => {
@@ -374,21 +396,18 @@ function onPointerMove(event) {
   }
   event.preventDefault();
   autoScrollStrip(event.clientX);
-  const target = thumbIndexFromPoint(event.clientX, event.clientY);
-  if (target != null) {
-    drag.targetIndex = target;
-    markDropTarget(target);
-  }
+  drag.insertIndex = insertIndexFromPoint(event.clientX);
+  markInsertGap(drag.insertIndex);
 }
 
 function onPointerUp(event) {
   if (!drag || event.pointerId !== drag.pointerId) return;
   const wasActive = drag.active;
   const fromIndex = drag.fromIndex;
-  const toIndex = drag.targetIndex;
+  const insertIndex = drag.insertIndex;
   clearDrag();
   if (!wasActive) return;
-  if (movePhoto(fromIndex, toIndex)) {
+  if (movePhoto(fromIndex, insertIndex)) {
     persistNow();
     revealActiveThumb = false;
     render();

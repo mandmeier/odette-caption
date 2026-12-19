@@ -171,11 +171,24 @@ textarea {
 }
 
 .strip {
+  position: relative;
   display: flex;
   gap: 0.45rem;
   overflow-x: auto;
   padding-bottom: 0.15rem;
   touch-action: pan-x;
+}
+
+.drop-mark {
+  position: absolute;
+  top: 0.15rem;
+  bottom: 0.2rem;
+  width: 4px;
+  border-radius: 999px;
+  background: var(--accent);
+  pointer-events: none;
+  transform: translateX(-50%);
+  z-index: 2;
 }
 
 .strip.is-reordering { touch-action: none; }
@@ -198,10 +211,6 @@ textarea {
 .thumb.is-dragging {
   opacity: 0.45;
   cursor: grabbing;
-}
-.thumb.is-drop {
-  outline: 3px solid var(--accent);
-  outline-offset: 1px;
 }
 
 .thumb img {
