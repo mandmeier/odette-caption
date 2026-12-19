@@ -31,6 +31,7 @@ let saveAgain = false;
 let updatedAt = "";
 let drag = null;
 let suppressClick = false;
+let revealActiveThumb = true;
 
 const REMOTE = {
   url: "https://script.google.com/macros/s/AKfycbxdfFtZxz5UX9g0PENTMM34uOyKqIEEWZFql7dTY3sUDPQ_f_p2VegoqBx_Z_QuFqYd/exec",
@@ -110,6 +111,7 @@ function captureFields() {
 
 function renderStrip() {
   if (drag?.active) return;
+  const left = els.strip.scrollLeft;
   els.strip.replaceChildren();
   order.forEach((id, i) => {
     const btn = document.createElement("button");
@@ -129,13 +131,21 @@ function renderStrip() {
     btn.append(img, n);
     btn.addEventListener("click", () => {
       if (suppressClick) return;
+      revealActiveThumb = true;
       goTo(i);
     });
     btn.addEventListener("pointerdown", (event) => onThumbPointerDown(event, i));
     els.strip.append(btn);
   });
+  els.strip.scrollLeft = left;
+  if (!revealActiveThumb) return;
   const active = els.strip.querySelector(".thumb.is-on");
-  active?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+  if (!active) return;
+  const stripBox = els.strip.getBoundingClientRect();
+  const thumbBox = active.getBoundingClientRect();
+  if (thumbBox.left < stripBox.left || thumbBox.right > stripBox.right) {
+    active.scrollIntoView({ inline: "nearest", block: "nearest" });
+  }
 }
 
 function render() {
@@ -273,6 +283,7 @@ function goTo(nextIndex) {
   persistNow();
   index = (nextIndex + order.length) % order.length;
   saveLocal();
+  revealActiveThumb = true;
   render();
   els.caption.focus();
 }
@@ -379,8 +390,10 @@ function onPointerUp(event) {
   if (!wasActive) return;
   if (movePhoto(fromIndex, toIndex)) {
     persistNow();
+    revealActiveThumb = false;
     render();
   } else {
+    revealActiveThumb = false;
     renderStrip();
   }
   setTimeout(() => {
