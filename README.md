@@ -1,6 +1,6 @@
 # Odette – Légendes de l’album
 
-The caption desk for the 48 album photos. Date, caption, and photo order can all be edited. Every change is saved immediately.
+The caption desk for the 48 restored album photos. Date, caption, and photo order can all be edited. Every change is saved immediately.
 
 ## Live site
 

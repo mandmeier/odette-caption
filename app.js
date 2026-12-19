@@ -94,11 +94,11 @@ function renderStats() {
 }
 
 function photoSrc(id) {
-  return localApi ? `/photo/${id}` : `photos/${id}.jpg`;
+  return localApi ? `/photo/${id}?v=restaurated` : `photos/${id}.jpg?v=restaurated`;
 }
 
 function thumbSrc(id) {
-  return localApi ? `/thumbs/${id}.jpg?v=original` : `thumbs/${id}.jpg`;
+  return localApi ? `/thumbs/${id}.jpg?v=restaurated` : `thumbs/${id}.jpg?v=restaurated`;
 }
 
 function captureFields() {
