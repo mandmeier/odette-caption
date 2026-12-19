@@ -1,4 +1,4 @@
-const STORAGE_KEY = "odette-caption-app-v2";
+const STORAGE_KEY = "odette-caption-app-v3";
 
 const els = {
   stats: document.getElementById("stats"),
@@ -8,31 +8,37 @@ const els = {
   counter: document.getElementById("counter"),
   prev: document.getElementById("prev"),
   next: document.getElementById("next"),
-  year: document.getElementById("year"),
+  date: document.getElementById("date"),
   caption: document.getElementById("caption"),
   saveNext: document.getElementById("save-next"),
   strip: document.getElementById("strip"),
 };
 
-/** @type {Record<string, {id:string, year:string, wo:string}>} */
+/** @type {Record<string, {id:string, date:string, wo:string}>} */
 let byId = {};
 /** @type {string[]} */
 let order = [];
 /** @type {Record<string, string>} */
 let captions = {};
+/** @type {Record<string, string>} */
+let dates = {};
 let index = 0;
 let saveTimer = 0;
 let localApi = false;
+let remoteReady = false;
+let saving = false;
+let saveAgain = false;
+let updatedAt = "";
+let drag = null;
+let suppressClick = false;
 
-const GOOGLE_FORM = {
-  action:
-    "https://docs.google.com/forms/d/e/1FAIpQLSeZx_M-hVVKPjiGH-dx4Zw0feFJeJwu4XSSY-AUH1FpxffKOg/formResponse",
-  entries: {
-    photo_id: "1589420135",
-    annotator: "728280168",
-    caption: "1967287718",
-  },
+const REMOTE = {
+  url: "https://script.google.com/macros/s/AKfycbxdfFtZxz5UX9g0PENTMM34uOyKqIEEWZFql7dTY3sUDPQ_f_p2VegoqBx_Z_QuFqYd/exec",
 };
+
+function remoteConfigured() {
+  return REMOTE.url.startsWith("https://script.google.com/");
+}
 
 function loadLocal() {
   try {
@@ -42,11 +48,19 @@ function loadLocal() {
   }
 }
 
+function snapshot() {
+  return {
+    updated_at: updatedAt || new Date().toISOString(),
+    order: [...order],
+    dates: { ...dates },
+    captions: { ...captions },
+    index,
+    photoId: order[index] || "",
+  };
+}
+
 function saveLocal() {
-  localStorage.setItem(
-    STORAGE_KEY,
-    JSON.stringify({ captions, index, photoId: order[index] || "" }),
-  );
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot()));
 }
 
 function flash(msg) {
@@ -62,9 +76,13 @@ function current() {
 }
 
 function captionFor(photo) {
-  const saved = captions[photo.id];
-  if (saved != null && String(saved).trim()) return String(saved);
+  if (Object.prototype.hasOwnProperty.call(captions, photo.id)) return String(captions[photo.id] || "");
   return photo.wo || "";
+}
+
+function dateFor(photo) {
+  if (Object.prototype.hasOwnProperty.call(dates, photo.id)) return String(dates[photo.id] || "");
+  return photo.date || "";
 }
 
 function filledCount() {
@@ -83,22 +101,37 @@ function thumbSrc(id) {
   return localApi ? `/thumbs/${id}.jpg?v=original` : `thumbs/${id}.jpg`;
 }
 
+function captureFields() {
+  const photo = current();
+  if (!photo) return;
+  captions[photo.id] = els.caption.value;
+  dates[photo.id] = els.date.value;
+}
+
 function renderStrip() {
+  if (drag?.active) return;
   els.strip.replaceChildren();
   order.forEach((id, i) => {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "thumb";
+    btn.dataset.index = String(i);
+    btn.dataset.id = id;
     if (i === index) btn.classList.add("is-on");
     if ((captions[id] || "").trim()) btn.classList.add("is-done");
     const img = document.createElement("img");
     img.src = thumbSrc(id);
     img.alt = `Photo ${i + 1}`;
+    img.draggable = false;
     const n = document.createElement("div");
     n.className = "n";
     n.textContent = `${i + 1}`;
     btn.append(img, n);
-    btn.addEventListener("click", () => goTo(i));
+    btn.addEventListener("click", () => {
+      if (suppressClick) return;
+      goTo(i);
+    });
+    btn.addEventListener("pointerdown", (event) => onThumbPointerDown(event, i));
     els.strip.append(btn);
   });
   const active = els.strip.querySelector(".thumb.is-on");
@@ -112,26 +145,58 @@ function render() {
   els.photoId.textContent = `Photo ${photo.id}`;
   els.photo.src = photoSrc(photo.id);
   els.photo.alt = `Photo ${index + 1} de l’album`;
-  els.year.textContent = (photo.year || "").trim() || "Inconnue";
+  els.date.value = dateFor(photo);
   els.caption.value = captionFor(photo);
   renderStats();
   renderStrip();
 }
 
-async function submitToGoogleSheet(photoId, caption) {
-  if (!GOOGLE_FORM.action.includes("/formResponse") || GOOGLE_FORM.action.includes("FORM_ID")) {
-    return false;
-  }
-  const body = new URLSearchParams();
-  body.set(`entry.${GOOGLE_FORM.entries.photo_id}`, photoId);
-  body.set(`entry.${GOOGLE_FORM.entries.annotator}`, "Françoise");
-  body.set(`entry.${GOOGLE_FORM.entries.caption}`, caption);
+function loadJsonp(url) {
+  return new Promise((resolve, reject) => {
+    const callback = `odetteCaptionCb${Date.now()}${Math.floor(Math.random() * 1000)}`;
+    const script = document.createElement("script");
+    const timer = setTimeout(() => {
+      cleanup();
+      reject(new Error("remote timeout"));
+    }, 12000);
+    function cleanup() {
+      clearTimeout(timer);
+      delete window[callback];
+      script.remove();
+    }
+    window[callback] = (data) => {
+      cleanup();
+      resolve(data);
+    };
+    script.onerror = () => {
+      cleanup();
+      reject(new Error("remote load failed"));
+    };
+    const join = url.includes("?") ? "&" : "?";
+    script.src = `${url}${join}callback=${callback}&t=${Date.now()}`;
+    document.head.append(script);
+  });
+}
+
+async function loadRemote() {
+  if (!remoteConfigured()) return null;
   try {
-    await fetch(GOOGLE_FORM.action, {
+    const data = await loadJsonp(REMOTE.url);
+    if (!data || data.empty) return null;
+    return data;
+  } catch {
+    return null;
+  }
+}
+
+async function saveRemote(state) {
+  if (!remoteConfigured()) return false;
+  try {
+    await fetch(REMOTE.url, {
       method: "POST",
       mode: "no-cors",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: body.toString(),
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(state),
     });
     return true;
   } catch {
@@ -139,56 +204,199 @@ async function submitToGoogleSheet(photoId, caption) {
   }
 }
 
-async function persistCurrent() {
-  const photo = current();
-  if (!photo) return;
-  captions[photo.id] = els.caption.value;
+function applyState(state) {
+  if (!state) return;
+  if (Array.isArray(state.order) && state.order.length) {
+    const next = state.order.map((id) => String(id).padStart(4, "0")).filter((id) => byId[id]);
+    if (next.length === order.length) order = next;
+  }
+  if (state.dates && typeof state.dates === "object") {
+    for (const [id, value] of Object.entries(state.dates)) {
+      dates[String(id).padStart(4, "0")] = String(value ?? "");
+    }
+  }
+  if (state.captions && typeof state.captions === "object") {
+    for (const [id, value] of Object.entries(state.captions)) {
+      captions[String(id).padStart(4, "0")] = String(value ?? "");
+    }
+  }
+  if (state.updated_at) updatedAt = String(state.updated_at);
+}
+
+async function persistNow() {
+  captureFields();
+  updatedAt = new Date().toISOString();
   saveLocal();
+  if (saving) {
+    saveAgain = true;
+    return;
+  }
+  saving = true;
+  flash("Enregistrement…");
   let remote = false;
   if (localApi) {
     try {
-      const res = await fetch("/api/caption", {
+      const res = await fetch("/api/state", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id: photo.id, caption: els.caption.value }),
+        body: JSON.stringify(snapshot()),
       });
       remote = res.ok;
     } catch {
       remote = false;
     }
   }
-  const caption = els.caption.value.trim();
-  const sheet = caption ? await submitToGoogleSheet(photo.id, els.caption.value) : false;
+  const sheet = await saveRemote(snapshot());
+  remoteReady = remoteReady || sheet;
   if (remote || sheet) flash("Enregistré.");
-  else if (caption) flash("Sauvé dans ce navigateur.");
-  else flash("");
+  else flash("Sauvé dans ce navigateur.");
+  saving = false;
   renderStats();
-  renderStrip();
+  if (!drag?.active) renderStrip();
+  if (saveAgain) {
+    saveAgain = false;
+    persistNow();
+  }
 }
 
 function scheduleSave() {
-  const photo = current();
-  if (photo) captions[photo.id] = els.caption.value;
+  captureFields();
   saveLocal();
   clearTimeout(saveTimer);
-  saveTimer = setTimeout(persistCurrent, 350);
+  saveTimer = setTimeout(persistNow, 280);
 }
 
 function goTo(nextIndex) {
   if (!order.length) return;
-  const photo = current();
-  if (photo) captions[photo.id] = els.caption.value;
-  persistCurrent();
+  captureFields();
+  persistNow();
   index = (nextIndex + order.length) % order.length;
   saveLocal();
   render();
   els.caption.focus();
 }
 
+function thumbIndexFromPoint(x, y) {
+  const el = document.elementFromPoint(x, y);
+  const thumb = el?.closest?.(".thumb");
+  if (!thumb || !els.strip.contains(thumb)) return null;
+  const i = Number(thumb.dataset.index);
+  return Number.isInteger(i) ? i : null;
+}
+
+function markDropTarget(targetIndex) {
+  els.strip.querySelectorAll(".thumb").forEach((thumb) => {
+    thumb.classList.toggle("is-drop", Number(thumb.dataset.index) === targetIndex);
+  });
+}
+
+function movePhoto(fromIndex, toIndex) {
+  if (fromIndex === toIndex || fromIndex < 0 || toIndex < 0) return false;
+  const currentId = order[index];
+  const [moved] = order.splice(fromIndex, 1);
+  order.splice(toIndex, 0, moved);
+  index = Math.max(0, order.indexOf(currentId));
+  return true;
+}
+
+function autoScrollStrip(clientX) {
+  const box = els.strip.getBoundingClientRect();
+  if (clientX < box.left + 36) els.strip.scrollLeft -= 18;
+  else if (clientX > box.right - 36) els.strip.scrollLeft += 18;
+}
+
+function clearDrag() {
+  if (drag?.holdTimer) clearTimeout(drag.holdTimer);
+  els.strip.classList.remove("is-reordering");
+  els.strip.querySelectorAll(".thumb").forEach((thumb) => {
+    thumb.classList.remove("is-dragging", "is-drop");
+  });
+  drag = null;
+}
+
+function activateDrag() {
+  if (!drag || drag.active) return;
+  drag.active = true;
+  suppressClick = true;
+  els.strip.classList.add("is-reordering");
+  const thumb = els.strip.querySelector(`.thumb[data-index="${drag.fromIndex}"]`);
+  thumb?.classList.add("is-dragging");
+}
+
+function onThumbPointerDown(event, fromIndex) {
+  if (event.button != null && event.button !== 0) return;
+  clearDrag();
+  drag = {
+    fromIndex,
+    startX: event.clientX,
+    startY: event.clientY,
+    pointerId: event.pointerId,
+    pointerType: event.pointerType,
+    active: false,
+    holdTimer: 0,
+    targetIndex: fromIndex,
+  };
+  if (event.pointerType === "touch") {
+    drag.holdTimer = setTimeout(() => {
+      if (drag && !drag.active) activateDrag();
+    }, 180);
+  }
+  event.currentTarget.setPointerCapture?.(event.pointerId);
+}
+
+function onPointerMove(event) {
+  if (!drag || event.pointerId !== drag.pointerId) return;
+  const dx = event.clientX - drag.startX;
+  const dy = event.clientY - drag.startY;
+  const dist = Math.hypot(dx, dy);
+  if (!drag.active) {
+    if (drag.pointerType === "touch") {
+      if (dist > 10) {
+        clearTimeout(drag.holdTimer);
+        drag.holdTimer = 0;
+      }
+      return;
+    }
+    if (dist < 7) return;
+    activateDrag();
+  }
+  event.preventDefault();
+  autoScrollStrip(event.clientX);
+  const target = thumbIndexFromPoint(event.clientX, event.clientY);
+  if (target != null) {
+    drag.targetIndex = target;
+    markDropTarget(target);
+  }
+}
+
+function onPointerUp(event) {
+  if (!drag || event.pointerId !== drag.pointerId) return;
+  const wasActive = drag.active;
+  const fromIndex = drag.fromIndex;
+  const toIndex = drag.targetIndex;
+  clearDrag();
+  if (!wasActive) return;
+  if (movePhoto(fromIndex, toIndex)) {
+    persistNow();
+    render();
+  } else {
+    renderStrip();
+  }
+  setTimeout(() => {
+    suppressClick = false;
+  }, 0);
+}
+
 els.prev.addEventListener("click", () => goTo(index - 1));
 els.next.addEventListener("click", () => goTo(index + 1));
+els.date.addEventListener("input", scheduleSave);
 els.caption.addEventListener("input", scheduleSave);
+els.date.addEventListener("blur", persistNow);
+els.caption.addEventListener("blur", persistNow);
 els.saveNext.addEventListener("click", () => goTo(index + 1));
+window.addEventListener("pointermove", onPointerMove);
+window.addEventListener("pointerup", onPointerUp);
+window.addEventListener("pointercancel", onPointerUp);
 
 document.addEventListener("keydown", (e) => {
   const tag = document.activeElement?.tagName;
@@ -225,23 +433,34 @@ byId = Object.fromEntries(
     p.id,
     {
       id: p.id,
-      year: p.year || p.catalog?.wann || "",
+      date: p.date || p.year || p.catalog?.wann || "",
       wo: p.wo || p.catalog?.wo || "",
     },
   ]),
 );
 order = (album.order || photos.map((p) => p.id)).map((id) => String(id).padStart(4, "0"));
 captions = { ...(album.captions || {}) };
-for (const id of order) {
-  const photo = byId[id];
-  if (photo && !(captions[id] || "").trim() && photo.wo) captions[id] = photo.wo;
-}
+dates = { ...(album.dates || {}) };
+
 const local = loadLocal();
-if (local?.captions) {
-  for (const [id, text] of Object.entries(local.captions)) {
-    if (String(text || "").trim()) captions[id] = String(text);
+if (localApi) {
+  applyState(album);
+} else {
+  if (local) applyState(local);
+  const remote = await loadRemote();
+  if (remote) {
+    applyState(remote);
+    remoteReady = true;
   }
 }
+for (const id of order) {
+  const photo = byId[id];
+  if (!photo) continue;
+  if (!(captions[id] || "").trim() && photo.wo) captions[id] = photo.wo;
+  if (!(dates[id] || "").trim() && photo.date) dates[id] = photo.date;
+}
+if (!localApi && remoteConfigured() && !remoteReady) persistNow();
 if (local?.photoId && order.includes(local.photoId)) index = order.indexOf(local.photoId);
 else if (Number.isInteger(local?.index)) index = Math.max(0, Math.min(order.length - 1, local.index));
+
 render();

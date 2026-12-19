@@ -1,14 +1,14 @@
 # Odette – Légendes de l’album
 
-Françoise writes the final caption for each of the 48 album photos.
-
-The page shows only the year. The caption box starts with the place / WO note already collected.
+The caption desk for the 48 album photos. Date, caption, and photo order can all be edited. Every change is saved immediately.
 
 ## Live site
 
 **https://mandmeier.github.io/odette-caption/**
 
-Saves go to the Google Sheet **Odette captions (Responses)**.
+Work happens one person at a time. The next person who opens the page sees the latest saved dates, captions, and order.
+
+Saves go to the Google Sheet **Odette captions (Responses)**, on the **Album** tab. The next visit loads that shared state.
 
 ## Refresh the site
 
@@ -19,8 +19,12 @@ uv run python scripts/export_caption_site.py
 
 ## Bring captions home
 
-Download **Odette captions (Responses)** as CSV, then:
+```bash
+uv run python scripts/import_caption_responses.py
+```
+
+A CSV export of the **Album** tab also works:
 
 ```bash
-uv run python scripts/import_caption_responses.py path/to/responses.csv
+uv run python scripts/import_caption_responses.py path/to/album.csv
 ```

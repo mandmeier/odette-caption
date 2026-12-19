@@ -108,27 +108,26 @@ body { padding: 0.9rem 1rem 1.2rem; }
 
 .photo-id { text-align: center; }
 
-.year-kicker {
-  margin: 0;
-  font-size: 0.78rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.year-value {
-  margin: 0.15rem 0 1.05rem;
-  font-family: var(--font);
-  font-size: 1.85rem;
-  line-height: 1.15;
-  font-weight: 600;
-}
-
-.caption-label {
+.date-label, .caption-label {
   display: block;
   font-size: 0.88rem;
   font-weight: 700;
   margin-bottom: 0.35rem;
+}
+
+.caption-label { margin-top: 1rem; }
+
+#date {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.55rem 0.75rem;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1.55rem;
+  line-height: 1.2;
+  font-weight: 600;
 }
 
 textarea {
@@ -176,7 +175,10 @@ textarea {
   gap: 0.45rem;
   overflow-x: auto;
   padding-bottom: 0.15rem;
+  touch-action: pan-x;
 }
+
+.strip.is-reordering { touch-action: none; }
 
 .thumb {
   flex: 0 0 92px;
@@ -184,13 +186,23 @@ textarea {
   border-radius: 8px;
   background: #fff;
   padding: 0.28rem;
-  cursor: pointer;
+  cursor: grab;
   text-align: left;
   color: inherit;
+  user-select: none;
+  touch-action: pan-x;
 }
 
 .thumb.is-on { outline: 3px solid var(--gold); outline-offset: 1px; }
 .thumb.is-done { border-color: var(--accent); }
+.thumb.is-dragging {
+  opacity: 0.45;
+  cursor: grabbing;
+}
+.thumb.is-drop {
+  outline: 3px solid var(--accent);
+  outline-offset: 1px;
+}
 
 .thumb img {
   display: block;
@@ -199,6 +211,7 @@ textarea {
   object-fit: cover;
   border-radius: 5px;
   background: #ddd4c8;
+  pointer-events: none;
 }
 
 .thumb .n {

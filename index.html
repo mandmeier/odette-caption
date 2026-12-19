@@ -10,7 +10,7 @@
   <header class="top">
     <div>
       <div class="brand">Odette</div>
-      <p class="tagline">Écris la légende finale de chaque photo, dans l’ordre de l’album.</p>
+      <p class="tagline">Date, légende et ordre de l’album. Tout s’enregistre tout seul.</p>
     </div>
     <div class="top-stats">
       <p id="stats">Chargement…</p>
@@ -32,15 +32,15 @@
     </section>
 
     <aside class="write-pane">
-      <p class="year-kicker">Année</p>
-      <p class="year-value" id="year">—</p>
+      <label class="date-label" for="date">Date</label>
+      <input id="date" type="text" maxlength="80" placeholder="Année ou date…" autocomplete="off" />
 
       <label class="caption-label" for="caption">Légende finale</label>
       <textarea id="caption" rows="5" placeholder="Une ou deux phrases pour l’album…"></textarea>
       <div class="write-actions">
-        <button type="button" class="primary" id="save-next">Enregistrer et suivante</button>
+        <button type="button" class="primary" id="save-next">Photo suivante</button>
       </div>
-      <p class="hint">La légende commence par le lieu déjà noté. Tu peux la modifier. Flèches gauche / droite pour changer de photo.</p>
+      <p class="hint">La légende commence par le lieu déjà noté. Tu peux modifier la date et la légende. Glisse les vignettes pour changer l’ordre. Flèches gauche / droite pour changer de photo.</p>
     </aside>
   </main>
 
