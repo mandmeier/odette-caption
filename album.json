@@ -17,6 +17,7 @@
     "0027",
     "0020",
     "0016",
+    "0088",
     "0021",
     "0017",
     "0018",
@@ -26,10 +27,10 @@
     "0014",
     "0015",
     "0029",
-    "0085",
-    "0086",
     "0042",
     "0028",
+    "0085",
+    "0086",
     "0040",
     "0041",
     "0037",
@@ -52,8 +53,7 @@
     "0004",
     "0083",
     "0006",
-    "0002",
-    "0088"
+    "0002"
   ],
   "photos": [
     {
@@ -159,6 +159,12 @@
       "wo": "Vacances à Mürren"
     },
     {
+      "id": "0088",
+      "year": "",
+      "date": "",
+      "wo": ""
+    },
+    {
       "id": "0021",
       "year": "1970",
       "date": "1970",
@@ -213,18 +219,6 @@
       "wo": "balcon de notre appartement à Avenches avec notre caniche Poupette"
     },
     {
-      "id": "0085",
-      "year": "",
-      "date": "",
-      "wo": ""
-    },
-    {
-      "id": "0086",
-      "year": "",
-      "date": "",
-      "wo": ""
-    },
-    {
       "id": "0042",
       "year": "",
       "date": "",
@@ -235,6 +229,18 @@
       "year": "1964",
       "date": "1964",
       "wo": "Lac-Noir. J'avais 7 ans et Odette 37 ans"
+    },
+    {
+      "id": "0085",
+      "year": "",
+      "date": "",
+      "wo": ""
+    },
+    {
+      "id": "0086",
+      "year": "",
+      "date": "",
+      "wo": ""
     },
     {
       "id": "0040",
@@ -373,12 +379,6 @@
       "year": "1944",
       "date": "1944",
       "wo": "Odette avait 17 ans . Lieu inconnu"
-    },
-    {
-      "id": "0088",
-      "year": "",
-      "date": "",
-      "wo": ""
     }
   ],
   "captions": {
@@ -399,6 +399,7 @@
     "0027": "Pentecôte 1976",
     "0020": "Depuis Mürren, on est montées au Schilthorn pour admirer la vue sur les montagnes",
     "0016": "Vacances à Mürren",
+    "0088": "Kenya, 1972 – Odette se fait de nouveaux amis. Les lions préfèrent garder leurs distances.",
     "0021": "Village de vacances en Espagne. Odette a écrit au dos de la photo \"en route pour la Mecque\" elle a peur des chevaux et des ânes mais elle a été très gentille de m'accompagner.",
     "0017": "Vacances à Rimini",
     "0018": "Vacances- visite de Florence",
@@ -408,10 +409,10 @@
     "0014": "balcon de notre appartement à Avenches avec notre caniche Poupette",
     "0015": "Vacances à Ascona",
     "0029": "balcon de notre appartement à Avenches avec notre caniche Poupette",
-    "0085": "Odette et Tinguely",
-    "0086": "Odette Piccard",
     "0042": "",
     "0028": "Lac-Noir. J'avais 7 ans et Odette 37 ans",
+    "0085": "Odette et Tinguely",
+    "0086": "Odette Piccard",
     "0040": "",
     "0041": "",
     "0037": "",
@@ -434,8 +435,7 @@
     "0004": "lieu inconnu",
     "0083": "Paris, 1944 – La haute couture découvre l’élégance suisse.",
     "0006": "lieu inconnu",
-    "0002": "Odette avait 17 ans . Lieu inconnu",
-    "0088": "Odette Lions"
+    "0002": "Odette avait 17 ans . Lieu inconnu"
   },
   "dates": {
     "0087": "2026",
@@ -455,6 +455,7 @@
     "0027": "1976",
     "0020": "1970",
     "0016": "",
+    "0088": "",
     "0021": "1970",
     "0017": "1969",
     "0018": "1969",
@@ -464,10 +465,10 @@
     "0014": "1967",
     "0015": "1967",
     "0029": "1967",
-    "0085": "1964",
-    "0086": "1964",
     "0042": "",
     "0028": "1964",
+    "0085": "1964",
+    "0086": "1964",
     "0040": "",
     "0041": "",
     "0037": "",
@@ -490,7 +491,6 @@
     "0004": "1944",
     "0083": "1944",
     "0006": "1944",
-    "0002": "1944",
-    "0088": ""
+    "0002": "1944"
   }
 }
