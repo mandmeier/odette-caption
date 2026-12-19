@@ -42,7 +42,6 @@
     "0011",
     "0012",
     "0001",
-    "0009",
     "0055",
     "0054",
     "0003",
@@ -308,22 +307,16 @@
       "wo": "la maison de Kehrsatz où habitaient Willy et sa femme Elsa, tes grands parents avec leurs 3 enfants"
     },
     {
-      "id": "0009",
+      "id": "0055",
       "year": "1955",
       "date": "1955",
-      "wo": "mariage 23 juillet 1955 , apéritif au Lac- Noir après la cérémonie"
+      "wo": "mariage de Odette et Paul le 23 juillet 1955. Photo au Lac-Noir où ils ont fait l'apéritif après la cérémonie"
     },
     {
       "id": "0054",
       "year": "1955",
       "date": "1955",
       "wo": "mariage de Odette et Edith le même jour les 2 jumelles, le 23 juillet 1955. Werner est le mari de Edith. Je ne reconnais pas les autres invités, la photo est prise de trop loin"
-    },
-    {
-      "id": "0055",
-      "year": "1955",
-      "date": "1955",
-      "wo": "mariage de Odette et Paul le 23 juillet 1955. Photo au Lac-Noir où ils ont fait l'apéritif après la cérémonie"
     },
     {
       "id": "0003",
@@ -417,9 +410,8 @@
     "0011": "Baptême de l'air pour aller à Barcelone",
     "0012": "15 mai 1956",
     "0001": "la maison de Kehrsatz où habitaient Willy et sa femme Elsa, tes grands parents avec leurs 3 enfants",
-    "0009": "mariage 23 juillet 1955 , apéritif au Lac- Noir après la cérémonie",
-    "0054": "mariage de Odette et Edith le même jour les 2 jumelles, le 23 juillet 1955. Werner est le mari de Edith. Je ne reconnais pas les autres invités, la photo est prise de trop loin",
     "0055": "mariage de Odette et Paul le 23 juillet 1955. Photo au Lac-Noir où ils ont fait l'apéritif après la cérémonie",
+    "0054": "mariage de Odette et Edith le même jour les 2 jumelles, le 23 juillet 1955. Werner est le mari de Edith. Je ne reconnais pas les autres invités, la photo est prise de trop loin",
     "0003": "Menaggio, Italie, province de Côme",
     "0007": "Petite Scheidegg avec la Jungfrau",
     "0005": "lieu inconnu",
@@ -472,9 +464,8 @@
     "0011": "1956",
     "0012": "1956",
     "0001": "1955",
-    "0009": "1955",
-    "0054": "1955",
     "0055": "1955",
+    "0054": "1955",
     "0003": "1948",
     "0007": "1948",
     "0005": "1946",
