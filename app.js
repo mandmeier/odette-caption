@@ -157,9 +157,11 @@ async function persistCurrent() {
       remote = false;
     }
   }
-  const sheet = await submitToGoogleSheet(photo.id, els.caption.value);
+  const caption = els.caption.value.trim();
+  const sheet = caption ? await submitToGoogleSheet(photo.id, els.caption.value) : false;
   if (remote || sheet) flash("Enregistré.");
-  else flash("Sauvé dans ce navigateur.");
+  else if (caption) flash("Sauvé dans ce navigateur.");
+  else flash("");
   renderStats();
   renderStrip();
 }
