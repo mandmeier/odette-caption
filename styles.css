@@ -37,8 +37,9 @@ body { padding: 0.9rem 1rem 1.2rem; }
 
 .brand {
   font-family: var(--font);
-  font-size: 2.1rem;
-  line-height: 1;
+  font-size: 1.85rem;
+  line-height: 1.15;
+  max-width: 18em;
 }
 
 .tagline, .top-stats, .save-status, .hint, .photo-id {

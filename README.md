@@ -1,4 +1,4 @@
-# Odette – Légendes de l’album
+# Les 100 premières années d’Odette
 
 The caption desk for the restored album photos. Date, caption, and photo order can all be edited. Every change is saved immediately.
 
