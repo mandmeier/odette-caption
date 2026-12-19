@@ -1,6 +1,5 @@
 {
   "order": [
-    "0087",
     "0044",
     "0059",
     "0071",
@@ -15,16 +14,15 @@
     "0081",
     "0030",
     "0027",
+    "0088",
     "0020",
     "0016",
-    "0088",
     "0021",
     "0017",
     "0018",
     "0019",
     "0084",
     "0013",
-    "0014",
     "0015",
     "0029",
     "0042",
@@ -53,15 +51,10 @@
     "0004",
     "0083",
     "0006",
-    "0002"
+    "0002",
+    "0087"
   ],
   "photos": [
-    {
-      "id": "0087",
-      "year": "",
-      "date": "2026",
-      "wo": ""
-    },
     {
       "id": "0044",
       "year": "",
@@ -83,7 +76,7 @@
     {
       "id": "0082",
       "year": "",
-      "date": "",
+      "date": "2019",
       "wo": ""
     },
     {
@@ -131,7 +124,7 @@
     {
       "id": "0081",
       "year": "Ca 1985-1990",
-      "date": "Ca 1985-1990",
+      "date": "À la fin des années 80",
       "wo": "Aucune idée où et quand mais très ancien ...."
     },
     {
@@ -147,6 +140,12 @@
       "wo": "Pentecôte 1976"
     },
     {
+      "id": "0088",
+      "year": "",
+      "date": "",
+      "wo": ""
+    },
+    {
       "id": "0020",
       "year": "1970",
       "date": "1970",
@@ -157,12 +156,6 @@
       "year": "",
       "date": "",
       "wo": "Vacances à Mürren"
-    },
-    {
-      "id": "0088",
-      "year": "",
-      "date": "",
-      "wo": ""
     },
     {
       "id": "0021",
@@ -201,12 +194,6 @@
       "wo": "Devant le glacier du Rhône en Valais vacances août 1967"
     },
     {
-      "id": "0014",
-      "year": "1967",
-      "date": "1967",
-      "wo": "balcon de notre appartement à Avenches avec notre caniche Poupette"
-    },
-    {
       "id": "0015",
       "year": "1967",
       "date": "1967",
@@ -233,13 +220,13 @@
     {
       "id": "0085",
       "year": "",
-      "date": "",
+      "date": "1964",
       "wo": ""
     },
     {
       "id": "0086",
       "year": "",
-      "date": "",
+      "date": "1964",
       "wo": ""
     },
     {
@@ -379,40 +366,44 @@
       "year": "1944",
       "date": "1944",
       "wo": "Odette avait 17 ans . Lieu inconnu"
+    },
+    {
+      "id": "0087",
+      "year": "",
+      "date": "?",
+      "wo": ""
     }
   ],
   "captions": {
-    "0087": "(Titre)\nLes 100 premières années d’Odette\nUn siècle de souvenirs… et quelques aventures inédites.\n",
     "0044": "",
     "0059": "",
-    "0071": "Christenfest je crois en 2025 ...? organisée par Christophe et Urs",
-    "0082": "Deux Reines",
+    "0071": "Christenfest 2025, organisée par Christophe et Urs",
+    "0082": "Deux reines – réception à Chandossel",
     "0026": "Vue sur le lac de Morat depuis le Mont-Vully",
     "0025": "Mars 1996 au Vully",
     "0023": "Visite chez Marius le seul frère de Odette, en France à la Picardière, dans la région de la Bresse où il a acheté une propriété pour pouvoir avoir ses chevaux chez lui. Cette photo avec leur chien respectif adoré, Léard et Margotte.",
     "0076": "probablement dans un restaurant ....voir avec Pia ...",
     "0077": "dans un restaurant , où et quand ?? peut-être dans le restaurant que Pia a tenu avec ses soeurs à Willisau",
     "0022": "Les 4 soeurs et Margotte la chienne de Odette, en visite en France dans la maison de Marie-Rose",
-    "0058": "Aucune idée quand et où ??? voir avec Ueli",
-    "0081": "Aucune idée où et quand mais très ancien ....",
+    "0058": "Château de Guillon à la Confrérie du Guillon",
+    "0081": "Uetendorf - Käthi Meier, Rosmary Witschi-Christen, Odette",
     "0030": "Les 2 soeurs jumelles en vacances chez leur frère Marius en poste comme ingénieur en Caroline du Sud . Marius profite de leur faire visiter Disneyland.",
     "0027": "Pentecôte 1976",
+    "0088": "Kenya, 1972 – Odette se fait de nouveaux amis. Les lions préfèrent garder leurs distances.",
     "0020": "Depuis Mürren, on est montées au Schilthorn pour admirer la vue sur les montagnes",
     "0016": "Vacances à Mürren",
-    "0088": "Kenya, 1972 – Odette se fait de nouveaux amis. Les lions préfèrent garder leurs distances.",
     "0021": "Village de vacances en Espagne. Odette a écrit au dos de la photo \"en route pour la Mecque\" elle a peur des chevaux et des ânes mais elle a été très gentille de m'accompagner.",
     "0017": "Vacances à Rimini",
     "0018": "Vacances- visite de Florence",
     "0019": "Lors de vacances en Italie et prend le bateau pour aller visiter l'amphithéâtre de Pula ( ex-Yougoslavie )",
     "0084": "Schilthorn, 1969 – James Bond rencontre enfin une femme à la hauteur de ses missions.",
     "0013": "Devant le glacier du Rhône en Valais vacances août 1967",
-    "0014": "balcon de notre appartement à Avenches avec notre caniche Poupette",
     "0015": "Vacances à Ascona",
     "0029": "balcon de notre appartement à Avenches avec notre caniche Poupette",
     "0042": "",
     "0028": "Lac-Noir. J'avais 7 ans et Odette 37 ans",
-    "0085": "Odette et Tinguely",
-    "0086": "Odette Piccard",
+    "0085": "Lausanne, 1964 – Tinguely avait les idées, Odette avait le sens pratique.",
+    "0086": "Expo 64 – Odette prend les commandes du mésoscaphe. Le Léman n’a qu’à bien se tenir!",
     "0040": "",
     "0041": "",
     "0037": "",
@@ -432,17 +423,17 @@
     "0003": "Menaggio, Italie, province de Côme",
     "0007": "Petite Scheidegg avec la Jungfrau",
     "0005": "lieu inconnu",
-    "0004": "lieu inconnu",
+    "0004": "Odette - lieu inconnu",
     "0083": "Paris, 1944 – La haute couture découvre l’élégance suisse.",
     "0006": "lieu inconnu",
-    "0002": "Odette avait 17 ans . Lieu inconnu"
+    "0002": "Odette avait 17 ans . Lieu inconnu",
+    "0087": "Odette, hier et aujourd’hui. Cent ans de vie, et toujours autant d’amour pour toi."
   },
   "dates": {
-    "0087": "2026",
     "0044": "",
     "0059": "",
     "0071": "2025",
-    "0082": "",
+    "0082": "2019",
     "0026": "1997",
     "0025": "1996",
     "0023": "1995",
@@ -450,19 +441,18 @@
     "0077": "1995",
     "0022": "1994",
     "0058": "Ca 1985-1990",
-    "0081": "Ca 1985-1990",
+    "0081": "À la fin des années 80",
     "0030": "1977",
     "0027": "1976",
+    "0088": "",
     "0020": "1970",
     "0016": "",
-    "0088": "",
     "0021": "1970",
     "0017": "1969",
     "0018": "1969",
     "0019": "1969",
     "0084": "1969",
     "0013": "1967",
-    "0014": "1967",
     "0015": "1967",
     "0029": "1967",
     "0042": "",
@@ -491,6 +481,7 @@
     "0004": "1944",
     "0083": "1944",
     "0006": "1944",
-    "0002": "1944"
+    "0002": "1944",
+    "0087": "?"
   }
 }
