@@ -456,7 +456,7 @@ async function loadAlbum() {
   } catch {
     localApi = false;
   }
-  const album = await (await fetch("album.json")).json();
+  const album = await (await fetch(`album.json?t=${Date.now()}`, { cache: "no-store" })).json();
   return { photos: album.photos || [], album };
 }
 
