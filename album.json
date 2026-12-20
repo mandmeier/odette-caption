@@ -51,19 +51,22 @@
     "0083",
     "0006",
     "0002",
+    "0089",
+    "0090",
+    "0091",
     "0087"
   ],
   "photos": [
     {
       "id": "0044",
       "year": "",
-      "date": "",
+      "date": "2025",
       "wo": ""
     },
     {
       "id": "0059",
       "year": "",
-      "date": "",
+      "date": "2020",
       "wo": ""
     },
     {
@@ -141,7 +144,7 @@
     {
       "id": "0088",
       "year": "",
-      "date": "",
+      "date": "1972",
       "wo": ""
     },
     {
@@ -153,7 +156,7 @@
     {
       "id": "0016",
       "year": "",
-      "date": "",
+      "date": "1968",
       "wo": "Vacances à Mürren"
     },
     {
@@ -207,7 +210,7 @@
     {
       "id": "0042",
       "year": "",
-      "date": "",
+      "date": "1964",
       "wo": ""
     },
     {
@@ -231,49 +234,49 @@
     {
       "id": "0040",
       "year": "",
-      "date": "",
+      "date": "1960",
       "wo": ""
     },
     {
       "id": "0041",
       "year": "",
-      "date": "",
+      "date": "1961",
       "wo": ""
     },
     {
       "id": "0037",
       "year": "",
-      "date": "",
+      "date": "1958",
       "wo": ""
     },
     {
       "id": "0043",
       "year": "",
-      "date": "",
+      "date": "1963",
       "wo": ""
     },
     {
       "id": "0038",
       "year": "",
-      "date": "",
+      "date": "1959",
       "wo": ""
     },
     {
       "id": "0039",
       "year": "",
-      "date": "",
+      "date": "1959",
       "wo": ""
     },
     {
       "id": "0035",
       "year": "",
-      "date": "",
+      "date": "1958",
       "wo": ""
     },
     {
       "id": "0034",
       "year": "",
-      "date": "",
+      "date": "1958",
       "wo": ""
     },
     {
@@ -361,6 +364,24 @@
       "wo": "Odette avait 17 ans . Lieu inconnu"
     },
     {
+      "id": "0089",
+      "year": "",
+      "date": "",
+      "wo": ""
+    },
+    {
+      "id": "0090",
+      "year": "",
+      "date": "",
+      "wo": ""
+    },
+    {
+      "id": "0091",
+      "year": "",
+      "date": "",
+      "wo": ""
+    },
+    {
       "id": "0087",
       "year": "",
       "date": "?",
@@ -368,8 +389,8 @@
     }
   ],
   "captions": {
-    "0044": "",
-    "0059": "",
+    "0044": "Odette et Speedy sur la véranda",
+    "0059": "Odette Françoise et Speedy sur la véranda",
     "0071": "Christenfest 2025, organisée par Christophe et Urs",
     "0082": "Deux reines – réception à Chandossel",
     "0026": "Vue sur le lac de Morat depuis le Mont-Vully",
@@ -378,7 +399,7 @@
     "0076": "probablement dans un restaurant ....voir avec Pia ...",
     "0077": "dans un restaurant , où et quand ?? peut-être dans le restaurant que Pia a tenu avec ses soeurs à Willisau",
     "0022": "Les 4 soeurs et Margotte la chienne de Odette, en visite en France dans la maison de Marie-Rose",
-    "0058": "Château de Guillon à la Confrérie du Guillon",
+    "0058": "Château de Guillon à la Confrérie du Guillon avec Esther et Ueli",
     "0081": "Uetendorf - Käthi Meier, Rosmary Witschi-Christen, Odette",
     "0030": "Les 2 soeurs jumelles en vacances chez leur frère Marius en poste comme ingénieur en Caroline du Sud . Marius profite de leur faire visiter Disneyland.",
     "0027": "Pentecôte 1976",
@@ -388,42 +409,45 @@
     "0021": "Village de vacances en Espagne. Odette a écrit au dos de la photo \"en route pour la Mecque\" elle a peur des chevaux et des ânes mais elle a été très gentille de m'accompagner.",
     "0017": "Vacances à Rimini",
     "0018": "Vacances- visite de Florence",
-    "0019": "Lors de vacances en Italie et prend le bateau pour aller visiter l'amphithéâtre de Pula ( ex-Yougoslavie )",
+    "0019": "Lors de vacances en Italie on prend le bateau pour aller visiter l'amphithéâtre de Pula ( ex-Yougoslavie )",
     "0084": "Schilthorn, 1969 – James Bond rencontre enfin une femme à la hauteur de ses missions.",
     "0013": "Devant le glacier du Rhône en Valais vacances août 1967",
     "0015": "Vacances à Ascona",
     "0029": "balcon de notre appartement à Avenches avec notre caniche Poupette",
-    "0042": "",
+    "0042": "sur la terrasse de notre appartement chez Don Arturo aux Iles Canaries",
     "0028": "Lac-Noir. J'avais 7 ans et Odette 37 ans",
     "0085": "Lausanne, 1964 – Tinguely avait les idées, Odette avait le sens pratique.",
     "0086": "Expo 64 – Odette prend les commandes du mésoscaphe. Le Léman n’a qu’à bien se tenir!",
-    "0040": "",
-    "0041": "",
-    "0037": "",
-    "0043": "",
-    "0038": "",
-    "0039": "",
-    "0035": "",
-    "0034": "",
-    "0056": "Edith soeur jumelle de Odette et marraine de Françoise au camping de Salavaux en août 1958",
-    "0033": "Baptême de Françoise le 5 janvier 1958 . Sur cette photo il manque le parrain Gert Keller, il y a seulement sa femme Elsy",
+    "0040": "Hôtellerie du Vignier au Bry",
+    "0041": "On habitait aux Iles Canaries à cette époque.  J'y ai appris à nager à 4 ans et Rose-Marie est venue nous visiter au soleil",
+    "0037": "Vacances au camping à Salavaux en été 1958 sous la grande tente verte avec Boudy",
+    "0043": "Lac-Noir, Odette avait 36 ans et Françoise 6 ans et il y avait beaucoup de neige en février à cette époque là",
+    "0038": "Juillet 1959 depuis le camping de Salavaux on s'habille pour partir à Bern chez marraine",
+    "0039": "Lac-Noir décembre 1959 Odette apprend à Françoise ( 2 ans ) la luge version \"vélo à petites roues\"",
+    "0035": "3 mamans qui ont eu des bébés en même temps ! Odette avec Françoise, sa soeur Marie-Rose avec Thierry et Rose-Marie avec Roland. Au camping de Salavaux en juillet 1958.",
+    "0034": "Odette et Françoise à 3  mois et demi aux Chemin des Grottes à Fribourg",
+    "0056": "Edith soeur jumelle de Odette et marraine de Françoise au camping de Salavaux en août 1958. Françoise à 9 mois",
+    "0033": "Baptême de Françoise le 5 janvier 1958 . De gauche à droite . Grand-papa Gabriel Barras, Elsa et Gert Keller ( parrain ), Edith ( marraine ) et Odette.\nWerner Baumann,  Otto et Mayon Gilg. Gemma Bieri une amie et Grand-maman Claire Barras\net Dominique fille de Otto et Mayon Gilg",
     "0011": "Baptême de l'air pour aller à Barcelone",
     "0012": "15 mai 1956",
-    "0001": "la maison de Kehrsatz où habitaient Willy et sa femme Elsa, tes grands parents avec leurs 3 enfants",
-    "0055": "Mariage de Odette et Paul le 23 juillet 1955. Photo au Lac-Noir où ils ont fait l'apéritif après la cérémonie",
-    "0054": "mariage de Odette et Edith le même jour les 2 jumelles, le 23 juillet 1955. Werner est le mari de Edith. Je ne reconnais pas les autres invités, la photo est prise de trop loin",
+    "0001": "la maison de Kehrsatz où habitaient Willy et sa femme Elsa, avec leurs 3 enfants",
+    "0055": "Mariage de Odette et Paul le 23 juillet 1955. Photo au Lac-Noir pour l'apéritif après la cérémonie",
+    "0054": "mariage de Odette et Edith le même jour les 2 jumelles, le 23 juillet 1955. Werner est le mari de Edith.",
     "0003": "Menaggio, Italie, province de Côme",
     "0007": "Petite Scheidegg avec la Jungfrau",
-    "0005": "lieu inconnu",
-    "0004": "Odette - lieu inconnu",
+    "0005": "Odette",
+    "0004": "Odette",
     "0083": "Paris, 1944 – La haute couture découvre l’élégance suisse.",
-    "0006": "lieu inconnu",
-    "0002": "Odette avait 17 ans . Lieu inconnu",
-    "0087": "Odette, hier et aujourd’hui. Cent ans de vie, et toujours autant d’amour pour toi."
+    "0006": "Odette",
+    "0002": "Odette avait 17 ans",
+    "0089": "",
+    "0090": "",
+    "0091": "",
+    "0087": "Odette, hier et aujourd’hui. Cent ans de vie, et toujours autant d’amour pour Françoise"
   },
   "dates": {
-    "0044": "",
-    "0059": "",
+    "0044": "2025",
+    "0059": "2020",
     "0071": "2025",
     "0082": "2019",
     "0026": "1997",
@@ -436,9 +460,9 @@
     "0081": "À la fin des années 80",
     "0030": "1977",
     "0027": "1976",
-    "0088": "",
+    "0088": "1972",
     "0020": "1970",
-    "0016": "",
+    "0016": "1968",
     "0021": "1970",
     "0017": "1969",
     "0018": "1969",
@@ -447,18 +471,18 @@
     "0013": "1967",
     "0015": "1967",
     "0029": "1967",
-    "0042": "",
+    "0042": "1964",
     "0028": "1964",
     "0085": "1964",
     "0086": "1964",
-    "0040": "",
-    "0041": "",
-    "0037": "",
-    "0043": "",
-    "0038": "",
-    "0039": "",
-    "0035": "",
-    "0034": "",
+    "0040": "1960",
+    "0041": "1961",
+    "0037": "1958",
+    "0043": "1963",
+    "0038": "1959",
+    "0039": "1959",
+    "0035": "1958",
+    "0034": "1958",
     "0056": "1958",
     "0033": "1958",
     "0011": "1956",
@@ -473,6 +497,9 @@
     "0083": "1944",
     "0006": "1944",
     "0002": "1944",
+    "0089": "",
+    "0090": "",
+    "0091": "",
     "0087": "?"
   }
 }
